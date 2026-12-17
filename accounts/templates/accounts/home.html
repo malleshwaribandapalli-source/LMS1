@@ -1,0 +1,225 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive LMS - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="{% url 'home' %}" aria-label="Adaptive LMS home">
+            <span class="brand-mark">A</span>
+            <span>Adaptive<span class="brand-accent">LMS</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+            <a class="nav-link active" href="{% url 'home' %}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10M9 19.5v-6h6v6"/></svg>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-link" href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 5.5v13M8 10h12"/></svg>
+                <span>My Courses</span>
+            </a>
+            <a class="nav-link" href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16l3-4 3 2 4-6"/></svg>
+                <span>Progress</span>
+            </a>
+            <a class="nav-link" href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h4"/></svg>
+                <span>Assessments</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a class="nav-link" href="#">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM19 12l2-1-2-3.5-2 1a7 7 0 0 0-2-1.2L14.5 5h-5L9 7.3a7 7 0 0 0-2 1.2l-2-1L3 11l2 1a7 7 0 0 0 0 2l-2 1 2 3.5 2-1a7 7 0 0 0 2 1.2l.5 2.3h5l.5-2.3a7 7 0 0 0 2-1.2l2 1L21 15l-2-1a7 7 0 0 0 0-2Z"/></svg>
+                <span>Settings</span>
+            </a>
+            <div class="profile">
+                <div class="avatar">JS</div>
+                <div class="profile-text">
+                    <strong>Jordan Smith</strong>
+                    <span>Student</span>
+                </div>
+                <button class="icon-button" type="button" aria-label="Open profile menu">•••</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+                <input type="search" id="courseSearch" placeholder="Search courses, topics...">
+            </label>
+            <div class="header-actions">
+                <button class="icon-button notification" type="button" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+                    <span class="notification-dot"></span>
+                </button>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="welcome">
+                <div>
+                    <p class="eyebrow">MONDAY, 7 DECEMBER</p>
+                    <h1>Welcome back, Jordan!</h1>
+                    <p class="subtitle">Your learning journey is on track. Keep it up!</p>
+                </div>
+                <button class="primary-button" type="button">Explore courses</button>
+            </section>
+
+            <section class="stats" aria-label="Learning overview">
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h18v13H3zM7 9h10M7 12h7M7 15h4"/></svg>
+                    </div>
+                    <div>
+                        <p>Courses in progress</p>
+                        <strong>4</strong>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg>
+                    </div>
+                    <div>
+                        <p>Completed courses</p>
+                        <strong>12</strong>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <div>
+                        <p>Learning hours</p>
+                        <strong>38.5</strong>
+                    </div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></svg>
+                    </div>
+                    <div>
+                        <p>Average score</p>
+                        <strong>86%</strong>
+                    </div>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="panel continue-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p>
+                            <h2>Continue learning</h2>
+                        </div>
+                        <a href="#">View all <span>→</span></a>
+                    </div>
+                    <div class="course-list" id="courseList">
+                        <article class="course-card" data-name="Python for Data Science">
+                            <div class="course-cover python-cover">
+                                <span class="cover-code">&lt;/&gt;</span>
+                                <span class="course-badge">Programming</span>
+                            </div>
+                            <div class="course-info">
+                                <h3>Python for Data Science</h3>
+                                <p>Lesson 8 of 12 · Pandas &amp; Data Analysis</p>
+                                <div class="progress-row">
+                                    <div class="progress-track"><span style="width: 68%"></span></div>
+                                    <strong>68%</strong>
+                                </div>
+                            </div>
+                            <button class="play-button" type="button" aria-label="Continue Python for Data Science">▶</button>
+                        </article>
+                        <article class="course-card" data-name="UI/UX Design Fundamentals">
+                            <div class="course-cover design-cover">
+                                <div class="design-shape shape-one"></div>
+                                <div class="design-shape shape-two"></div>
+                                <span class="course-badge">Design</span>
+                            </div>
+                            <div class="course-info">
+                                <h3>UI/UX Design Fundamentals</h3>
+                                <p>Lesson 5 of 10 · User Research</p>
+                                <div class="progress-row">
+                                    <div class="progress-track"><span style="width: 50%"></span></div>
+                                    <strong>50%</strong>
+                                </div>
+                            </div>
+                            <button class="play-button" type="button" aria-label="Continue UI/UX Design Fundamentals">▶</button>
+                        </article>
+                        <article class="course-card" data-name="Digital Marketing Strategy">
+                            <div class="course-cover marketing-cover">
+                                <span class="megaphone">M</span>
+                                <span class="course-badge">Marketing</span>
+                            </div>
+                            <div class="course-info">
+                                <h3>Digital Marketing Strategy</h3>
+                                <p>Lesson 3 of 8 · SEO Essentials</p>
+                                <div class="progress-row">
+                                    <div class="progress-track"><span style="width: 38%"></span></div>
+                                    <strong>38%</strong>
+                                </div>
+                            </div>
+                            <button class="play-button" type="button" aria-label="Continue Digital Marketing Strategy">▶</button>
+                        </article>
+                    </div>
+                </div>
+
+                <aside class="right-column">
+                    <section class="panel activity-panel">
+                        <div class="panel-heading">
+                            <h2>Weekly activity</h2>
+                            <button class="small-menu" type="button" aria-label="Activity options">•••</button>
+                        </div>
+                        <div class="chart" aria-label="Weekly learning activity chart">
+                            <div class="chart-bars">
+                                <div class="bar-wrap"><span class="bar" style="height: 44%"></span><small>Mon</small></div>
+                                <div class="bar-wrap"><span class="bar" style="height: 72%"></span><small>Tue</small></div>
+                                <div class="bar-wrap"><span class="bar" style="height: 58%"></span><small>Wed</small></div>
+                                <div class="bar-wrap"><span class="bar active" style="height: 88%"></span><small>Thu</small></div>
+                                <div class="bar-wrap"><span class="bar" style="height: 63%"></span><small>Fri</small></div>
+                                <div class="bar-wrap"><span class="bar" style="height: 35%"></span><small>Sat</small></div>
+                                <div class="bar-wrap"><span class="bar" style="height: 22%"></span><small>Sun</small></div>
+                            </div>
+                        </div>
+                        <div class="activity-summary">
+                            <div><strong>6h 20m</strong><span>This week</span></div>
+                            <div class="trend">↑ 12%</div>
+                        </div>
+                    </section>
+
+                    <section class="panel assessment-panel">
+                        <div class="panel-heading">
+                            <h2>Upcoming</h2>
+                            <a href="#">View all</a>
+                        </div>
+                        <div class="assessment-item">
+                            <div class="date-box"><strong>12</strong><span>DEC</span></div>
+                            <div><strong>Python Quiz</strong><p>Tomorrow · 10:00 AM</p></div>
+                        </div>
+                        <div class="assessment-item">
+                            <div class="date-box lavender"><strong>15</strong><span>DEC</span></div>
+                            <div><strong>Design Project</strong><p>Friday · 11:59 PM</p></div>
+                        </div>
+                    </section>
+                </aside>
+            </section>
+        </div>
+    </main>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="{% static 'accounts/js/dashboard.js' %}"></script>
+</body>
+</html>
